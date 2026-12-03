@@ -2,7 +2,7 @@
 
 Recorrido virtual del Laboratorio de Química Analítica e Instrumental N.° 33-R de la Universidad Nacional de Ingeniería. Tiene siete estaciones en 360° unidas por flechas en el piso, fichas con modelos 3D de los equipos, fotos ampliables, un plano del laboratorio y pictogramas de peligro interactivos.
 
-- **Página publicada:** se genera con GitHub Pages desde la carpeta `web` (ver *Publicación*).
+- **Página publicada:** <https://faalvial.github.io/laboratorio-360/> (GitHub Pages, desde la carpeta `web`).
 - **Tecnología:** Three.js r180 (WebGL 2), GLSL, JavaScript sin compilación, HTML y CSS.
 
 ## Estructura
