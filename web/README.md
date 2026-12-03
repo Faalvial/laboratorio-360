@@ -13,19 +13,17 @@ El diseño sigue el de los recorridos virtuales de museo, como el de Huaca Pucll
 
 Los colores están en las variables de `:root` en `styles.css` (`--rojo`, `--panel`, `--radio`). La foto de la bienvenida (`assets/portada.jpg`) es una vista recta sacada de la panorámica HD de la columna.
 
-## Abrir el recorrido en Windows
+## Abrir el recorrido en la computadora
 
-1. Extrae el ZIP dentro de la carpeta `PC4`. El archivo `index.html` debe quedar en `PC4/web/`.
-2. Desde la terminal de PyCharm, ejecuta desde la raíz de `PC4`.
+Desde esta carpeta (`web`):
 
-   ```powershell
-   cd web
-   py servidor.py
-   ```
+```powershell
+py -m http.server 8000 --bind 127.0.0.1
+```
 
-3. Abre [http://localhost:8000](http://localhost:8000). Usa Ctrl+C en la terminal para detener el servidor.
+Abre [http://localhost:8000](http://localhost:8000) y usa Ctrl+C en la terminal para detener el servidor. La versión publicada está en <https://faalvial.github.io/laboratorio-360/>.
 
-El visor usa WebGL 2 si está disponible. En su ausencia, el modo Canvas 2D conserva los controles y usa una resolución de pantalla reducida. Three.js 0.180.0 se incluye en `vendor/` con su licencia MIT. Los recursos se sirven desde la propia carpeta. `servidor.py` sirve los archivos con `Cache-Control: no-cache`, para que el navegador no mezcle código viejo con el nuevo, y `panorama.py` corresponde al procesamiento previo de los lotes.
+El visor usa WebGL 2 si está disponible. En su ausencia, el modo Canvas 2D conserva los controles y usa una resolución de pantalla reducida. Three.js 0.180.0 se incluye en `vendor/` con su licencia MIT. Los recursos se sirven desde la propia carpeta.
 
 ## Cómo está construido
 
