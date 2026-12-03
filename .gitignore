@@ -1,0 +1,19 @@
+# Material original pesado: no se publica (el recorrido usa sus copias en web/assets).
+/fotos/
+/panoramas/
+/respaldos/
+
+# Entornos y configuración local
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.claude/
+.vscode/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

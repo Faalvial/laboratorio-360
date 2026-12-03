@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111312">
+  <title>Laboratorio 360° · UNI</title>
+  <link rel="stylesheet" href="./styles.css?v=20261202c">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js", "./src/main.js": "./src/main.js?v=20261202c", "./src/fichas.js": "./src/fichas.js?v=20261202c", "./src/puntos.js": "./src/puntos.js?v=20261202c", "./src/stations.js": "./src/stations.js?v=20261202c", "./src/minimapa.js": "./src/minimapa.js?v=20261202c", "./src/en-su-lugar.js": "./src/en-su-lugar.js?v=20261202c", "./src/software-view.js": "./src/software-view.js?v=20261202c" } }
+  </script>
+</head>
+<body>
+  <main class="tour" aria-label="Recorrido virtual del laboratorio">
+    <div id="view" class="view" tabindex="0" aria-label="Panorámica. Usa las flechas del teclado para mirar."></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div id="puntos" class="puntos" aria-label="Equipos y fotos de esta estación"></div>
+    <header class="top">
+      <div class="marca">
+        <span class="marca-sigla" aria-hidden="true">UNI</span>
+        <div class="marca-texto">
+          <p>Universidad Nacional de Ingeniería</p>
+          <h1>Laboratorio 360°</h1>
+        </div>
+      </div>
+      <p id="location" class="visually-hidden" aria-live="polite">Puerta de entrada</p>
+      <div class="top-actions" aria-label="Controles del visor">
+        <button id="ayuda-abrir" class="icon-button" type="button" title="Ayuda" aria-label="Ayuda" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.4-1.5 1.2-1.5 2.2v.6M12 18h.01"/></svg>
+        </button>
+        <button id="ocultar-puntos" class="icon-button" type="button" aria-pressed="false" title="Ocultar flechas y botones" aria-label="Ocultar flechas y botones">
+          <svg class="ojo-abierto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="ojo-cerrado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.5 4.5-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+        <button id="reset" class="icon-button" type="button" title="Centrar vista" aria-label="Centrar vista">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="6"></circle><path d="M12 2v5m0 10v5M2 12h5m10 0h5"></path><circle cx="12" cy="12" r="1.4"></circle></svg>
+        </button>
+        <button id="fullscreen" class="icon-button" type="button" title="Pantalla completa" aria-label="Pantalla completa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"></path></svg>
+        </button>
+      </div>
+    </header>
+    <div id="notice" class="notice" role="status">Cargando panorámica…</div>
+
+    <section id="minimapa" class="minimapa" aria-label="Plano del laboratorio">
+      <div id="minimapa-lienzo" class="minimapa-lienzo"></div>
+    </section>
+
+    <div id="en-su-lugar" class="en-su-lugar" role="group" aria-label="Modelo en su lugar" hidden>
+      <span class="esl-nombre"></span>
+      <button type="button" class="icon-button" data-accion="girar-izq" aria-label="Girar modelo a la izquierda" title="Girar a la izquierda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
+      </button>
+      <button type="button" class="icon-button" data-accion="girar-der" aria-label="Girar modelo a la derecha" title="Girar a la derecha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/></svg>
+      </button>
+      <button type="button" class="icon-button" data-accion="transparente" aria-pressed="false" aria-label="Modelo transparente" title="Transparente para comparar con la foto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" stroke-dasharray="2 2"/></svg>
+      </button>
+      <button type="button" class="texto-boton" data-accion="quitar">Quitar modelo</button>
+    </div>
+    <nav class="selector" aria-label="Estaciones del recorrido">
+      <div id="stations" class="stations" hidden></div>
+      <div class="selector-barra">
+        <button id="station-toggle" type="button" class="selector-actual" aria-controls="stations" aria-expanded="false">
+          <span class="visually-hidden">Estación actual: </span><span class="selector-nombre">Puerta de entrada</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 15l6-7 6 7z"/></svg>
+        </button>
+        <button id="plano-alternar" type="button" class="selector-plano" aria-controls="minimapa" aria-pressed="true" title="Plano del laboratorio" aria-label="Plano del laboratorio">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        </button>
+      </div>
+    </nav>
+    <noscript>Activa JavaScript para abrir el recorrido.</noscript>
+  </main>
+
+  <dialog id="ficha" class="ficha" aria-labelledby="ficha-titulo">
+    <div class="ficha-texto">
+      <p class="ficha-ubicacion"></p>
+      <h2 id="ficha-titulo"></h2>
+      <p class="ficha-descripcion"></p>
+      <button type="button" class="texto-boton ficha-lugar" data-accion="en-su-lugar">Ver en su lugar del laboratorio</button>
+      <div class="ficha-fotos" aria-label="Fotos reales"></div>
+    </div>
+    <div class="ficha-escenario">
+      <p class="ficha-estado" role="status"></p>
+      <div class="ficha-controles">
+        <button type="button" class="icon-button" data-accion="girar" aria-pressed="true" title="Girar automáticamente" aria-label="Girar automáticamente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/></svg>
+        </button>
+        <button type="button" class="icon-button" data-accion="centrar" title="Centrar modelo" aria-label="Centrar modelo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>
+        </button>
+      </div>
+      <p class="ficha-ayuda">Arrastra para girar · Rueda o pellizca para acercar</p>
+    </div>
+    <button type="button" class="icon-button cerrar" data-accion="cerrar" title="Cerrar" aria-label="Cerrar ficha">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </dialog>
+
+  <dialog id="visor-foto" class="visor-foto" aria-labelledby="visor-foto-titulo">
+    <div class="foto-marco"><img alt="" draggable="false"></div>
+    <div class="foto-pie">
+      <div>
+        <h2 id="visor-foto-titulo"></h2>
+        <p class="foto-texto"></p>
+      </div>
+      <div class="foto-controles">
+        <button type="button" class="icon-button" data-accion="anterior" title="Foto anterior" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <span class="foto-contador" aria-live="polite"></span>
+        <button type="button" class="icon-button" data-accion="siguiente" title="Foto siguiente" aria-label="Foto siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="icon-button" data-accion="alejar" title="Alejar" aria-label="Alejar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <span class="foto-nivel" aria-live="polite">100 %</span>
+        <button type="button" class="icon-button" data-accion="acercar" title="Acercar" aria-label="Acercar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+        <button type="button" class="icon-button" data-accion="restablecer" title="Tamaño original" aria-label="Tamaño original">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+        </button>
+      </div>
+    </div>
+    <button type="button" class="icon-button cerrar" data-accion="cerrar" title="Cerrar" aria-label="Cerrar foto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </dialog>
+  <dialog id="pictogramas" class="pictogramas" aria-labelledby="pictogramas-titulo">
+    <div class="picto-imagen">
+      <div class="picto-marco">
+        <img src="./assets/fotos/pictogramas-sga.jpg" alt="Cartel con los nueve pictogramas de peligro del Sistema Globalmente Armonizado." draggable="false">
+      </div>
+    </div>
+    <div class="picto-texto">
+      <h2 id="pictogramas-titulo">Pictogramas de peligro</h2>
+      <p class="picto-intro">Identifican los peligros de cada reactivo en su etiqueta. Siempre van en un rombo con borde rojo.</p>
+      <div class="picto-info" aria-live="polite"></div>
+    </div>
+    <button type="button" class="icon-button cerrar" data-accion="cerrar" title="Cerrar" aria-label="Cerrar pictogramas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </dialog>
+
+  <dialog id="bienvenida" class="bienvenida" aria-labelledby="bienvenida-titulo">
+    <img class="bienvenida-foto" src="./assets/portada.jpg" alt="Zona de la campana extractora del laboratorio, con la ducha de emergencia, el cartel de pictogramas y la pizarra." width="1200" height="760">
+    <div class="bienvenida-banda">
+      <div>
+        <h2 id="bienvenida-titulo">Laboratorio de Química Analítica e Instrumental</h2>
+        <p>¡Bienvenido al recorrido virtual del laboratorio N.° 33-R de la UNI! Avanza con las flechas del piso, abre los equipos en 3D y amplía las fotos de cada estación.</p>
+      </div>
+      <button type="button" class="bienvenida-empezar" data-accion="cerrar" autofocus>Empezar</button>
+    </div>
+  </dialog>
+
+  <dialog id="ayuda" class="ayuda" aria-labelledby="ayuda-titulo">
+    <h2 id="ayuda-titulo">Cómo recorrer el laboratorio</h2>
+    <ul class="ayuda-lista">
+      <li><span class="ayuda-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l-7 7 7 7"/></svg></span>Arrastra la imagen o usa las teclas de dirección para mirar. La rueda acerca y aleja.</li>
+      <li><span class="ayuda-icono ayuda-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 5 13h4v7h6v-7h4z"/></svg></span>Toca una flecha del piso para avanzar a la estación que indica su nombre.</li>
+      <li><span class="punto" data-tipo="modelo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></svg></span>Abre la ficha con el modelo 3D del equipo y sus fotos reales.</li>
+      <li><span class="punto" data-tipo="foto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5.3 5.3M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>Amplía una foto del lugar.</li>
+      <li><span class="ayuda-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 15l6-7 6 7z"/></svg></span>Abajo a la derecha eliges cualquier estación y muestras u ocultas el plano.</li>
+    </ul>
+    <button type="button" class="bienvenida-empezar" data-accion="cerrar">Entendido</button>
+    <button type="button" class="icon-button cerrar" data-accion="cerrar" title="Cerrar" aria-label="Cerrar ayuda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </dialog>
+
+  <script type="module" src="./src/main.js?v=20261202c"></script>
+</body>
+</html>
