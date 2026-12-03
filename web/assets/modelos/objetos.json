@@ -5,166 +5,144 @@
       "id": "balanza",
       "nombre": "Balanza electrónica Henkel",
       "archivo": "balanza.glb",
-      "miniatura": "balanza.png",
-      "estacion": "Centro",
-      "sector": "Balanza",
+      "estacion": "Centro del laboratorio",
+      "sector": "Mesa de trabajo central",
       "descripcion": "Balanza de precisión para pesar reactivos y muestras. Se tara con el recipiente vacío antes de pesar.",
       "tamano_cm": {
         "ancho": 20.2,
         "alto": 8.9,
         "fondo": 31.2
-      },
-      "peso_mb": 0.33
+      }
     },
     {
       "id": "extintor",
       "nombre": "Extintor de CO₂ (5 lb)",
       "archivo": "extintor.glb",
-      "miniatura": "extintor.png",
-      "estacion": "Entrada",
+      "estacion": "Entrada y refrigeradora",
       "sector": "Junto a la puerta",
       "descripcion": "Extintor de dióxido de carbono para fuegos de clase B y C (líquidos inflamables y equipos eléctricos). No deja residuos sobre los equipos.",
       "tamano_cm": {
         "ancho": 24.4,
         "alto": 53.2,
         "fondo": 13.1
-      },
-      "peso_mb": 0.45
+      }
     },
     {
       "id": "bidon_agua",
       "nombre": "Bidón de agua destilada (20 L)",
       "archivo": "bidon_agua.glb",
-      "miniatura": "bidon_agua.png",
-      "estacion": "Campana",
+      "estacion": "Esquina de la campana",
       "sector": "Junto a la campana",
       "descripcion": "Agua destilada para preparar soluciones y enjuagar el material de vidrio.",
       "tamano_cm": {
         "ancho": 32.2,
         "alto": 36.5,
         "fondo": 34.1
-      },
-      "peso_mb": 0.57
+      }
     },
     {
       "id": "lavaojos",
       "nombre": "Ducha de emergencia y lavaojos",
       "archivo": "lavaojos.glb",
-      "miniatura": "lavaojos.png",
-      "estacion": "Campana",
+      "estacion": "Esquina de la campana",
       "sector": "Poste amarillo y negro",
       "descripcion": "Ante salpicaduras de reactivos: empujar la paleta PUSH y lavar los ojos al menos 15 minutos; para el cuerpo, tirar del asa amarilla de la ducha.",
       "tamano_cm": {
         "ancho": 46.9,
         "alto": 228.8,
         "fondo": 75.0
-      },
-      "peso_mb": 0.44
+      }
     },
     {
       "id": "estufa_inox",
       "nombre": "Estufa de secado de acero inoxidable",
       "archivo": "estufa_inox.glb",
-      "miniatura": "estufa_inox.png",
-      "estacion": "Interior",
+      "estacion": "Esquina de la estufa",
       "sector": "Esquina de equipos",
       "descripcion": "Seca y esteriliza material de vidrio con calor seco. Usar guantes térmicos al sacar el material.",
       "tamano_cm": {
         "ancho": 56.0,
         "alto": 68.0,
         "fondo": 50.4
-      },
-      "peso_mb": 0.2
+      }
     },
     {
       "id": "desecador",
       "nombre": "Desecador de vidrio",
       "archivo": "desecador.glb",
-      "miniatura": "desecador.png",
-      "estacion": "Interior",
+      "estacion": "Esquina de la estufa",
       "sector": "Esquina de equipos (mesa del purificador)",
       "descripcion": "Guarda muestras y reactivos sin humedad. El gel de sílice azul se vuelve rosado cuando está saturado.",
       "tamano_cm": {
         "ancho": 29.1,
         "alto": 25.8,
         "fondo": 29.1
-      },
-      "peso_mb": 0.41
+      }
     },
     {
       "id": "incubadora_fisher",
       "nombre": "Estufa Fisher Scientific (Estufa 2)",
       "archivo": "incubadora_fisher.glb",
-      "miniatura": "incubadora_fisher.png",
-      "estacion": "Interior",
+      "estacion": "Esquina de la estufa",
       "sector": "Esquina de equipos",
       "descripcion": "Estufa con control digital para secado e incubación a temperatura constante.",
       "tamano_cm": {
         "ancho": 64.0,
         "alto": 94.0,
         "fondo": 65.9
-      },
-      "peso_mb": 0.2
+      }
     },
     {
       "id": "lavadero",
       "nombre": "Lavadero doble",
       "archivo": "lavadero.glb",
-      "miniatura": "lavadero.png",
-      "estacion": "Campana",
+      "estacion": "Esquina de la campana",
       "sector": "Lavadero",
       "descripcion": "Lavado del material de laboratorio, con dispensador de jabón. No verter aquí reactivos sin neutralizar.",
       "tamano_cm": {
         "ancho": 180.0,
         "alto": 138.0,
         "fondo": 77.1
-      },
-      "peso_mb": 0.28
+      }
     },
     {
       "id": "refrigeradora",
       "nombre": "Refrigeradora de reactivos",
       "archivo": "refrigeradora.glb",
-      "miniatura": "refrigeradora.png",
-      "estacion": "Entrada",
+      "estacion": "Entrada y refrigeradora",
       "sector": "Refrigeradores",
       "descripcion": "Conserva reactivos y muestras que necesitan frío. No guardar alimentos junto a los reactivos.",
       "tamano_cm": {
         "ancho": 128.1,
         "alto": 176.0,
         "fondo": 110.3
-      },
-      "peso_mb": 0.29
+      }
     },
     {
       "id": "botiquin",
       "nombre": "Botiquín de primeros auxilios",
       "archivo": "botiquin.glb",
-      "miniatura": "botiquin.png",
-      "estacion": "Campana",
+      "estacion": "Esquina de la campana",
       "sector": "Junto a la ducha de emergencia",
       "descripcion": "Material de primeros auxilios para cortes y quemaduras leves.",
       "tamano_cm": {
         "ancho": 42.0,
         "alto": 58.0,
         "fondo": 16.2
-      },
-      "peso_mb": 0.1
+      }
     },
     {
       "id": "luz_emergencia",
       "nombre": "Luz de emergencia",
       "archivo": "luz_emergencia.glb",
-      "miniatura": "luz_emergencia.png",
-      "estacion": "Campana",
+      "estacion": "Entrada y refrigeradora",
       "sector": "Sobre la tabla periódica",
       "descripcion": "Se enciende sola si se corta la luz, para poder evacuar el laboratorio.",
       "tamano_cm": {
         "ancho": 34.0,
         "alto": 33.0,
         "fondo": 8.6
-      },
-      "peso_mb": 0.11
+      }
     }
   ]
 }

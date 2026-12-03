@@ -78,6 +78,6 @@ El shader aplica una máscara de desenfoque (`SHARPEN` en `web/src/main.js`) par
 | **Plano** | `web/src/minimapa.js` | Abajo a la izquierda; se muestra u oculta con el botón del marcador, junto al selector de estaciones. El cono rojo muestra hacia dónde se mira; tocar un punto lleva a esa estación. Las posiciones son esquemáticas (`POSICION`) y la orientación de cada panorámica (`ORIENTACION`) se midió con el muro de ventanas. En celulares empieza plegado. |
 | **Ver en su lugar** | `web/src/en-su-lugar.js` | Botón dentro de la ficha 3D. Coloca el modelo en la panorámica con su tamaño real; se puede girar, volver transparente para compararlo con la foto o quitar. La posición sale de `LUGARES` en `web/src/puntos.js`. |
 | **Controles de la ficha** | `web/src/fichas.js` | Girar automáticamente (se puede pausar) y centrar el modelo. Se gira arrastrando y se acerca con la rueda o pellizcando. |
-| **Pictogramas de peligro** | `web/src/fichas.js` | En la esquina de la campana, el cartel de pictogramas es interactivo: cada rombo explica qué indica, ejemplos y cómo actuar. |
+| **Pictogramas de peligro** | `web/src/fichas.js` | El cartel de pictogramas de la esquina de la campana (también accesible desde otras estaciones) es interactivo: cada rombo explica qué indica, ejemplos y cómo actuar. |
 
 Para ajustar dónde aparece un modelo con «Ver en su lugar», cambia su entrada en `LUGARES`: `base` es el píxel del borde inferior frontal del equipo, `altura` los metros sobre el piso donde se apoya y `suelo` la fila del piso debajo de un equipo colgado en la pared.

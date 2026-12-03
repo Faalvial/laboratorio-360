@@ -86,7 +86,7 @@ export class SoftwareView {
       if (point.copy(marker.position).applyMatrix4(camera.matrixWorldInverse).z > -0.4) continue;
       const [disc, , arrow] = marker.children;
       if (this.trace(disc, camera, width, height, 1, 44)) {
-        ctx.fillStyle = '#151d18df';
+        ctx.fillStyle = '#0e100fd1';
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = Math.max(1.5, height * 0.0035);
         ctx.fill();

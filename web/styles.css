@@ -14,10 +14,6 @@
   --texto-suave: #d9dcda;
   --radio: 4px;
   --margen: clamp(10px, 2vw, 22px);
-  /* Alias que usan los componentes existentes. */
-  --surface: var(--panel);
-  --outline: var(--linea);
-  --accent: var(--rojo-claro);
 }
 
 * { box-sizing: border-box; }

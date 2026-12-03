@@ -150,7 +150,7 @@ class FloorLinks {
     shape.closePath();
     this.arrow = new THREE.ShapeGeometry(shape).rotateX(-Math.PI / 2);
     this.discMaterial = new THREE.MeshBasicMaterial({
-      color: 0x151d18, opacity: 0.87, transparent: true, depthWrite: false,
+      color: 0x0e100f, opacity: 0.82, transparent: true, depthWrite: false,
     });
     this.ringMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
     this.arrowMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
@@ -190,7 +190,7 @@ class FloorLinks {
       this.capa.append(rotulo);
       marker.userData = { link, arrow, rotulo };
       marker.add(disc, ring, arrow);
-      // The dark transparent disk is drawn first, beneath the two opaque shapes.
+      // El disco oscuro y translúcido se dibuja primero, debajo del anillo y la flecha.
       ring.material.depthTest = false;
       arrow.material.depthTest = false;
       ring.renderOrder = 2;
@@ -274,7 +274,7 @@ async function startTour() {
     verEnSuLugar: (punto, datos) => mostrarEnSuLugar(punto, datos),
   });
   const minimapa = new Minimapa(document.querySelector('#minimapa'), stations, id => travel(id));
-  // Render all marker layers together after the panorama.
+  // Las capas de las flechas se dibujan juntas, encima de la panorámica.
   links.discMaterial.transparent = true;
   links.ringMaterial.transparent = true;
   links.hoverMaterial.transparent = true;
@@ -398,7 +398,7 @@ async function startTour() {
       clearTimeout(noticeTimer);
       const target = stations[id];
       const fromFov = fov;
-      // Al seguir una flecha se mira en el sentido del avance; desde el panel, al encuadre inicial.
+      // Al seguir una flecha se mira en el sentido del avance; desde el selector o el plano, al encuadre inicial.
       const endYaw = link ? nearestAngle(yaw, yawAt(link.floor[0]) - activeShift) : yaw;
       const facing = yawAt(link ? arrivalX(activeId, id) : target.home[0]);
       const ahead = target.links.find(next => (
