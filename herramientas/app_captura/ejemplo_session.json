@@ -1,0 +1,106 @@
+{
+  "app": "Sphere Capture 0.9.1",
+  "android": "14",
+  "started_at": "2026-12-01T12:00:35.259-0500",
+  "finished_at": "2026-12-01T12:02:24.141-0500",
+  "orientation_sensor": "GAME_ROTATION_VECTOR",
+  "locks": "AWB · AE · AF",
+  "conventions": "yaw relativo a la primera foto, + derecha; pitch + arriba; roll + horario (Hugin y/p/r)",
+  "lens": {
+    "camera_id": "0",
+    "focal_mm": 5.590000152587891,
+    "focal_35mm_equiv": 23.034315389102545,
+    "crop_factor": 4.120628758558944,
+    "sensor_active_mm": "8.400 x 6.300",
+    "fov_long_deg": 73.83812498393742,
+    "fov_short_deg": 58.80305966693726,
+    "fov_from_characteristics": true,
+    "zoom_ratio": 1,
+    "exposure_compensation_ev": -1,
+    "min_zoom": 1
+  },
+  "pattern": {
+    "tolerance_deg": 3,
+    "hold_ms": 500,
+    "rows": [
+      {
+        "pitch": 0,
+        "count": 16,
+        "yaw_offset": 0
+      },
+      {
+        "pitch": 45,
+        "count": 10,
+        "yaw_offset": 18
+      },
+      {
+        "pitch": -45,
+        "count": 10,
+        "yaw_offset": 18
+      },
+      {
+        "pitch": 90,
+        "count": 1,
+        "yaw_offset": 0
+      },
+      {
+        "pitch": -90,
+        "count": 1,
+        "yaw_offset": 0
+      }
+    ]
+  },
+  "photos": [
+    {
+      "file": "img_01.jpg",
+      "row": "horizonte",
+      "target_yaw": 0,
+      "target_pitch": 0,
+      "yaw": -0.13,
+      "pitch": 0.33,
+      "roll": 0.03,
+      "align_error_deg": 0.35,
+      "timestamp": "2026-12-01T12:00:36.246-0500",
+      "width": 3000,
+      "height": 4000,
+      "exposure_s": 0.01,
+      "iso": 142,
+      "focus_diopters": 0.8748906254768372
+    },
+    {
+      "file": "img_02.jpg",
+      "row": "horizonte",
+      "target_yaw": 22.5,
+      "target_pitch": 0,
+      "yaw": 22.61,
+      "pitch": 1.37,
+      "roll": 0.91,
+      "align_error_deg": 1.38,
+      "timestamp": "2026-12-01T12:00:39.851-0500",
+      "width": 3000,
+      "height": 4000,
+      "exposure_s": 0.01,
+      "iso": 142,
+      "focus_diopters": 0.8748906254768372
+    },
+    {
+      "file": "img_03.jpg",
+      "row": "horizonte",
+      "target_yaw": 45,
+      "target_pitch": 0,
+      "yaw": 44.32,
+      "pitch": 1.55,
+      "roll": 4.48,
+      "align_error_deg": 1.69,
+      "timestamp": "2026-12-01T12:00:43.171-0500",
+      "width": 3000,
+      "height": 4000,
+      "exposure_s": 0.01,
+      "iso": 142,
+      "focus_diopters": 0.8748906254768372
+    },
+    {
+      "...": "35 fotos más"
+    }
+  ]
+}

@@ -10,7 +10,6 @@ venv/
 __pycache__/
 *.pyc
 .idea/
-.claude/
 .vscode/
 
 # Sistema
